@@ -1,1 +1,6 @@
+if SHIELD_X13_FOLD
 
+config ZMK_KEYBOARD_NAME
+    default "ThinkPad X13 BT"
+
+endif
