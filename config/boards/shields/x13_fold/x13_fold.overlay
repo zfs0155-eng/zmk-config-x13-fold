@@ -27,24 +27,27 @@
         diode-direction = "col2row";
         wakeup-source;
 
-        /* 16 列 DRV0 ~ DRV15 接在 TCA9555 (0x20) 上，强制使用 OPEN_DRAIN 防薄膜矩阵对灌 */
+        /* 16 列 DRV0 ~ DRV15 接在 TCA9555 (0x20) 上
+         * 注意：Zephyr 的 gpio_pca95xx.c 不支持单引脚 GPIO_OPEN_DRAIN（会返回 -ENOTSUP），
+         * 因此必须仅配置 GPIO_ACTIVE_LOW，并配合 CONFIG_ZMK_KSCAN_MATRIX_POLLING=y 轮询扫描。
+         */
         col-gpios
-            = <&tca9555 0  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 1  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 2  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 3  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 4  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 5  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 6  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 7  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 8  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 9  (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 10 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 11 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 12 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 13 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 14 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
-            , <&tca9555 15 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>
+            = <&tca9555 0  GPIO_ACTIVE_LOW>
+            , <&tca9555 1  GPIO_ACTIVE_LOW>
+            , <&tca9555 2  GPIO_ACTIVE_LOW>
+            , <&tca9555 3  GPIO_ACTIVE_LOW>
+            , <&tca9555 4  GPIO_ACTIVE_LOW>
+            , <&tca9555 5  GPIO_ACTIVE_LOW>
+            , <&tca9555 6  GPIO_ACTIVE_LOW>
+            , <&tca9555 7  GPIO_ACTIVE_LOW>
+            , <&tca9555 8  GPIO_ACTIVE_LOW>
+            , <&tca9555 9  GPIO_ACTIVE_LOW>
+            , <&tca9555 10 GPIO_ACTIVE_LOW>
+            , <&tca9555 11 GPIO_ACTIVE_LOW>
+            , <&tca9555 12 GPIO_ACTIVE_LOW>
+            , <&tca9555 13 GPIO_ACTIVE_LOW>
+            , <&tca9555 14 GPIO_ACTIVE_LOW>
+            , <&tca9555 15 GPIO_ACTIVE_LOW>
             ;
 
         /* 8 行 SENSE0 ~ SENSE7 接在 nRF52840 原生 GPIO，内部上拉、低电平有效 */
